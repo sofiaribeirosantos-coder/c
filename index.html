@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>meu amor — nossa história</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="love-badge" aria-hidden="true">meu amor ♥</div>
+      <div class="title-row">
+        <h1>meu amor</h1>
+        <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Alternar modo claro/escuro">🌓</button>
+      </div>
+      <p class="subtitle">nossa história</p>
+
+      <nav class="top-nav" role="navigation" aria-label="Seções do site">
+        <button class="tab-btn active" data-target="historySection">Nossa História</button>
+        <button class="tab-btn" data-target="musicSection">Músicas</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <!-- Nossa História (4 fotos + legenda embaixo + texto geral) -->
+    <section id="historySection" class="tab-section active" aria-labelledby="historyTitle">
+      <section class="card history-card" aria-labelledby="historyTitleInner">
+        <h2 id="historyTitleInner">Nossa História</h2>
+        <p class="muted">Quatro momentos especiais. Clique no espaço para adicionar uma foto. Abaixo de cada foto há um campo para escrever uma legenda.</p>
+
+        <div id="historyPhotos" class="history-photos-grid" aria-live="polite">
+          <!-- 4 slots gerenciados por JS -->
+        </div>
+
+        <div class="history-text">
+          <label for="historyTextarea" class="muted">Escreva a nossa história (opcional)</label>
+          <textarea id="historyTextarea" rows="6" placeholder="Como nos conhecemos, momentos, memórias..." maxlength="2000"></textarea>
+          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:8px;">
+            <button id="saveHistoryText" class="btn primary">Salvar história</button>
+            <button id="clearHistory" class="btn ghost">Limpar fotos e texto</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Músicas (mantida igual) -->
+    <section id="musicSection" class="tab-section" aria-labelledby="musicTitle">
+      <section class="card music-card" aria-labelledby="musicTitleInner">
+        <h2 id="musicTitleInner">Músicas</h2>
+        <p class="muted">Escolha três músicas que representam partes da nossa história e explique o porquê.</p>
+
+        <div class="music-list">
+          <article class="music-item" data-index="0">
+            <h3>sobre você</h3>
+            <div class="music-controls">
+              <input class="music-file-input" type="file" accept="audio/*" />
+              <button class="btn ghost btn-clear-music">Remover</button>
+            </div>
+            <div class="music-player-wrapper"></div>
+            <label class="muted">Por que essa música está aqui?</label>
+            <textarea class="music-reason" rows="3" placeholder="Explique o motivo..."></textarea>
+            <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+              <button class="btn primary btn-save-music">Salvar</button>
+            </div>
+          </article>
+
+          <article class="music-item" data-index="1">
+            <h3>sobre mim</h3>
+            <div class="music-controls">
+              <input class="music-file-input" type="file" accept="audio/*" />
+              <button class="btn ghost btn-clear-music">Remover</button>
+            </div>
+            <div class="music-player-wrapper"></div>
+            <label class="muted">Por que essa música está aqui?</label>
+            <textarea class="music-reason" rows="3" placeholder="Explique o motivo..."></textarea>
+            <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+              <button class="btn primary btn-save-music">Salvar</button>
+            </div>
+          </article>
+
+          <article class="music-item" data-index="2">
+            <h3>nosso amor</h3>
+            <div class="music-controls">
+              <input class="music-file-input" type="file" accept="audio/*" />
+              <button class="btn ghost btn-clear-music">Remover</button>
+            </div>
+            <div class="music-player-wrapper"></div>
+            <label class="muted">Por que essa música está aqui?</label>
+            <textarea class="music-reason" rows="3" placeholder="Explique o motivo..."></textarea>
+            <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+              <button class="btn primary btn-save-music">Salvar</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>Projeto "meu amor" — pequena homenagem. Dados salvos localmente no navegador.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
